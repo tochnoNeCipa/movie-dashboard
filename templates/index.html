@@ -1,0 +1,103 @@
+<!-- templates/index.html -->
+{% extends 'base.html' %}
+{% block title %}{{ app_name }} — Мои фильмы{% endblock %}
+
+{% block content %}
+<h1>🎬 Мои фильмы</h1>
+
+<!-- Форма добавления -->
+<div class="form-card">
+  <h2>Добавить фильм</h2>
+  <form method="POST">
+    <div class="form-row">
+      <div class="form-group" style="flex:2">
+        <label for="title">Название *</label>
+        <input type="text" id="title" name="title"
+               placeholder="Введите название фильма..." required maxlength="200">
+      </div>
+      <div class="form-group">
+        <label for="genre">Жанр</label>
+        <select id="genre" name="genre">
+          {% for g in genres %}
+            <option value="{{ g }}">{{ g }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="status">Статус</label>
+        <select id="status" name="status">
+          {% for val, label in statuses.items() %}
+            <option value="{{ val }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="rating">Рейтинг (1–10)</label>
+        <input type="number" id="rating" name="rating" min="1" max="10"
+               placeholder="— только для просмотренных">
+      </div>
+      <div class="form-group">
+        <label for="watched_date">Дата просмотра</label>
+        <input type="date" id="watched_date" name="watched_date">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="note">Заметка</label>
+      <textarea id="note" name="note" rows="2"
+                placeholder="Впечатления, рекомендация, ссылка..."></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">➕ Добавить фильм</button>
+  </form>
+</div>
+
+<!-- Фильтры -->
+<div class="filter-bar">
+  <span class="filter-label">Показать:</span>
+  <a href="/?filter=all"      class="btn btn-sm {% if filter_status=='all' %}btn-primary{% else %}btn-secondary{% endif %}">Все</a>
+  <a href="/?filter=watched"  class="btn btn-sm {% if filter_status=='watched' %}btn-primary{% else %}btn-secondary{% endif %}">✅ Просмотрено</a>
+  <a href="/?filter=watching" class="btn btn-sm {% if filter_status=='watching' %}btn-primary{% else %}btn-secondary{% endif %}">▶️ Смотрю</a>
+  <a href="/?filter=want"     class="btn btn-sm {% if filter_status=='want' %}btn-primary{% else %}btn-secondary{% endif %}">🔖 Хочу</a>
+</div>
+
+<!-- Список фильмов -->
+{% if movies %}
+  <p class="item-meta" style="margin-bottom:.75rem">Найдено: {{ movies | length }} фильм(ов)</p>
+  {% for movie in movies %}
+    <div class="movie-card status-{{ movie.status }}">
+      <div class="movie-poster">🎬</div>
+      <div class="movie-info">
+        <div class="movie-title">{{ movie.title }}</div>
+        <div class="movie-meta">
+          <span class="badge badge-genre">{{ movie.genre }}</span>
+          <span class="badge badge-status-{{ movie.status }}">
+            {% if movie.status == 'watched' %}✅ Просмотрено
+            {% elif movie.status == 'watching' %}▶️ Смотрю
+            {% else %}🔖 Хочу посмотреть{% endif %}
+          </span>
+          {% if movie.rating %}
+            <span class="badge badge-rating">⭐ {{ movie.rating }}/10</span>
+          {% endif %}
+          {% if movie.watched_date %}
+            <span class="item-meta">📅 {{ movie.watched_date }}</span>
+          {% endif %}
+        </div>
+        {% if movie.note %}
+          <div class="movie-note">{{ movie.note }}</div>
+        {% endif %}
+      </div>
+      <div class="movie-actions">
+        <a href="/delete/{{ movie.id }}" class="btn btn-danger btn-sm">✕ Удалить</a>
+      </div>
+    </div>
+  {% endfor %}
+{% else %}
+  <div class="empty-state">
+    <p>🎥 Список пуст. Добавьте первый фильм!</p>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,411 @@
+/* static/style.css — CineTracker */
+
+/* ── CSS Custom Properties ─────────────────────────────── */
+:root {
+  --color-primary:   #1e1b4b;   /* тёмно-синий (кино) */
+  --color-accent:    #7c3aed;   /* фиолетовый */
+  --color-accent2:   #a78bfa;   /* светлый фиолетовый */
+  --color-bg:        #0f0e1a;   /* тёмный фон */
+  --color-surface:   #1a1830;   /* карточки */
+  --color-surface2:  #252340;   /* вторичная поверхность */
+  --color-text:      #e2e8f0;   /* светлый текст */
+  --color-muted:     #94a3b8;   /* приглушённый */
+  --color-danger:    #dc2626;
+  --color-success:   #16a34a;
+  --color-warning:   #d97706;
+  --color-blue:      #2563eb;
+  --radius:          10px;
+  --shadow:          0 4px 16px rgba(0,0,0,.4);
+}
+
+/* ── Сброс и базовые стили ─────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 1.25rem; }
+h2 { font-size: 1.25rem; font-weight: 600; margin: 1.5rem 0 .75rem; }
+
+code {
+  background: var(--color-surface2);
+  padding: .1rem .4rem;
+  border-radius: 4px;
+  font-size: .88rem;
+  color: var(--color-accent2);
+}
+
+pre.code-block {
+  background: var(--color-surface2);
+  padding: 1rem;
+  border-radius: var(--radius);
+  font-size: .88rem;
+  color: var(--color-accent2);
+  overflow-x: auto;
+  margin: .5rem 0 1rem;
+  white-space: pre-wrap;
+}
+
+/* ── Навигация ─────────────────────────────────────────── */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: var(--color-primary);
+  border-bottom: 2px solid var(--color-accent);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .brand {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-accent2);
+  text-decoration: none;
+  letter-spacing: .5px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: var(--color-muted);
+  text-decoration: none;
+  font-size: .95rem;
+  transition: color .2s;
+}
+
+.nav-links a:hover { color: var(--color-accent2); }
+
+/* ── Контейнер ─────────────────────────────────────────── */
+.container {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+/* ── Flash-сообщения ───────────────────────────────────── */
+.flash {
+  padding: .75rem 1.5rem;
+  font-weight: 500;
+  font-size: .95rem;
+}
+
+.flash-success { background: #14532d; color: #86efac; border-left: 4px solid #16a34a; }
+.flash-error   { background: #450a0a; color: #fca5a5; border-left: 4px solid #dc2626; }
+.flash-info    { background: #1e3a5f; color: #93c5fd; border-left: 4px solid #2563eb; }
+
+/* ── Форма ─────────────────────────────────────────────── */
+.form-card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(124,58,237,.2);
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+  flex: 1;
+  min-width: 160px;
+}
+
+.form-group label {
+  display: block;
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  margin-bottom: .35rem;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: .55rem .8rem;
+  background: var(--color-surface2);
+  border: 1.5px solid rgba(124,58,237,.3);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-size: .95rem;
+  font-family: inherit;
+  transition: border-color .2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.form-group select option { background: var(--color-surface); }
+
+/* ── Кнопки ────────────────────────────────────────────── */
+.btn {
+  display: inline-block;
+  padding: .5rem 1.1rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity .2s, transform .1s;
+}
+
+.btn:hover  { opacity: .85; transform: translateY(-1px); }
+.btn-primary   { background: var(--color-accent);  color: #fff; }
+.btn-danger    { background: var(--color-danger);  color: #fff; }
+.btn-secondary { background: var(--color-surface2); color: var(--color-text); }
+.btn-sm        { padding: .3rem .7rem; font-size: .82rem; }
+
+/* ── Фильтры ───────────────────────────────────────────── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.filter-label {
+  font-size: .85rem;
+  color: var(--color-muted);
+  font-weight: 600;
+  margin-right: .25rem;
+}
+
+/* ── Карточки фильмов ──────────────────────────────────── */
+.movie-card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.25rem;
+  margin-bottom: .75rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  border-left: 4px solid var(--color-surface2);
+  transition: border-color .2s;
+}
+
+.movie-card.status-watched  { border-left-color: var(--color-success); }
+.movie-card.status-watching { border-left-color: var(--color-blue); }
+.movie-card.status-want     { border-left-color: var(--color-warning); }
+
+.movie-poster {
+  font-size: 2rem;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: .2rem;
+}
+
+.movie-info { flex: 1; }
+
+.movie-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: .35rem;
+}
+
+.movie-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+  margin-bottom: .3rem;
+}
+
+.movie-note {
+  font-size: .88rem;
+  color: var(--color-muted);
+  margin-top: .35rem;
+  font-style: italic;
+}
+
+.movie-actions {
+  flex-shrink: 0;
+  align-self: center;
+}
+
+/* ── Badges ────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: .2rem .65rem;
+  border-radius: 20px;
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+.badge-genre           { background: rgba(124,58,237,.2); color: var(--color-accent2); }
+.badge-rating          { background: rgba(234,179,8,.15);  color: #fbbf24; }
+.badge-status-watched  { background: rgba(22,163,74,.15);  color: #4ade80; }
+.badge-status-watching { background: rgba(37,99,235,.15);  color: #60a5fa; }
+.badge-status-want     { background: rgba(217,119,6,.15);  color: #fbbf24; }
+
+.item-meta {
+  font-size: .84rem;
+  color: var(--color-muted);
+}
+
+/* ── Пустое состояние ──────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--color-muted);
+  font-size: 1.1rem;
+}
+
+/* ── Страница статистики ───────────────────────────────── */
+.stat-cards {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 130px;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  text-align: center;
+  border-top: 3px solid var(--color-accent);
+  box-shadow: var(--shadow);
+}
+
+.stat-card-green  { border-top-color: var(--color-success); }
+.stat-card-blue   { border-top-color: var(--color-blue); }
+.stat-card-yellow { border-top-color: var(--color-warning); }
+.stat-card-purple { border-top-color: #9333ea; }
+
+.stat-number {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--color-accent2);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: .82rem;
+  color: var(--color-muted);
+  margin-top: .35rem;
+}
+
+/* ── ASCII прогресс-бар ────────────────────────────────── */
+.progress-section { margin: 1rem 0 1.5rem; }
+
+.progress-label {
+  font-weight: 600;
+  font-size: .95rem;
+  margin-bottom: .35rem;
+}
+
+.ascii-bar {
+  font-family: 'Courier New', monospace;
+  font-size: 1.15rem;
+  color: var(--color-accent2);
+  background: var(--color-surface);
+  padding: .6rem 1.2rem;
+  border-radius: var(--radius);
+  display: inline-block;
+}
+
+/* ── Таблица статистики ────────────────────────────────── */
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: .5rem 0 1.5rem;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.stats-table th,
+.stats-table td {
+  padding: .7rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-surface2);
+}
+
+.stats-table th {
+  background: var(--color-primary);
+  color: var(--color-accent2);
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.stats-table tr:last-child td { border-bottom: none; }
+.stats-table tr:hover td { background: var(--color-surface2); }
+
+/* ── Подтверждение удаления ────────────────────────────── */
+.confirm-box {
+  max-width: 460px;
+  margin: 3rem auto;
+  text-align: center;
+  background: var(--color-surface);
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(220,38,38,.3);
+}
+
+.confirm-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+.confirm-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: .75rem 0;
+  color: var(--color-accent2);
+}
+
+.confirm-box .warn {
+  color: var(--color-danger);
+  margin: .75rem 0 1.5rem;
+  font-weight: 600;
+}
+
+.confirm-box .btn { margin: 0 .35rem; }
+
+/* ── XSS demo ──────────────────────────────────────────── */
+.xss-output {
+  background: var(--color-surface2);
+  padding: .75rem 1rem;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: .9rem;
+  word-break: break-all;
+}
+
+/* ── Футер ─────────────────────────────────────────────── */
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 3rem;
+  color: var(--color-muted);
+  font-size: .82rem;
+  border-top: 1px solid var(--color-surface2);
+}

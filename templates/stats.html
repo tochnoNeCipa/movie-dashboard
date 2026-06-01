@@ -1,0 +1,87 @@
+<!-- templates/stats.html -->
+{% extends 'base.html' %}
+{% block title %}Статистика — {{ app_name }}{% endblock %}
+
+{% block content %}
+<h1>📊 Статистика</h1>
+
+<!-- Сводные карточки -->
+<div class="stat-cards">
+  <div class="stat-card">
+    <div class="stat-number">{{ data.total }}</div>
+    <div class="stat-label">Всего фильмов</div>
+  </div>
+  <div class="stat-card stat-card-green">
+    <div class="stat-number">{{ data.watched }}</div>
+    <div class="stat-label">✅ Просмотрено</div>
+  </div>
+  <div class="stat-card stat-card-blue">
+    <div class="stat-number">{{ data.watching }}</div>
+    <div class="stat-label">▶️ Смотрю</div>
+  </div>
+  <div class="stat-card stat-card-yellow">
+    <div class="stat-number">{{ data.want }}</div>
+    <div class="stat-label">🔖 Хочу посмотреть</div>
+  </div>
+  <div class="stat-card stat-card-purple">
+    <div class="stat-number">{{ data.avg_rating if data.avg_rating else '—' }}</div>
+    <div class="stat-label">⭐ Средний рейтинг</div>
+  </div>
+</div>
+
+<!-- Прогресс просмотра -->
+{% if data.total > 0 %}
+  {% set pct = (data.watched / data.total * 100) | round | int %}
+  {% set filled = (pct / 5) | int %}
+  <div class="progress-section">
+    <p class="progress-label">Прогресс просмотра: {{ pct }}%</p>
+    <pre class="ascii-bar">[{{ '█' * filled }}{{ '░' * (20 - filled) }}] {{ pct }}%</pre>
+  </div>
+{% endif %}
+
+<!-- Разбивка по жанрам -->
+<h2>🎭 По жанрам</h2>
+{% if data.by_genre %}
+  <table class="stats-table">
+    <thead>
+      <tr><th>Жанр</th><th>Количество</th><th>График</th></tr>
+    </thead>
+    <tbody>
+      {% set max_cnt = data.by_genre[0].cnt %}
+      {% for row in data.by_genre %}
+        {% set bar_len = (row.cnt / max_cnt * 15) | int %}
+        <tr>
+          <td>{{ row.genre }}</td>
+          <td><strong>{{ row.cnt }}</strong></td>
+          <td><span style="font-family:monospace;color:var(--color-accent)">{{ '█' * bar_len }}</span></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="empty-state">Данных пока нет.</p>
+{% endif %}
+
+<!-- Топ фильмов -->
+<h2>🏆 Топ просмотренных фильмов</h2>
+{% if data.top_movies %}
+  <table class="stats-table">
+    <thead>
+      <tr><th>#</th><th>Фильм</th><th>Жанр</th><th>Рейтинг</th></tr>
+    </thead>
+    <tbody>
+      {% for movie in data.top_movies %}
+        <tr>
+          <td><strong>{{ loop.index }}</strong></td>
+          <td>{{ movie.title }}</td>
+          <td>{{ movie.genre }}</td>
+          <td>⭐ {{ movie.rating }}/10</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="empty-state">Нет оценённых фильмов.</p>
+{% endif %}
+
+{% endblock %}
